@@ -1,0 +1,217 @@
+panel,workload,axis,index,series,value,source
+A padtest top border,padtest,padded row 0,0,"input x[0,max(c-1,0)]",0.0461756364,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,0,"input x[1,max(c-1,0)]",-0.0581014641,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,0,requested SYMMETRIC (NumPy),0.0461756364,computed
+A padtest top border,padtest,padded row 0,0,REFLECT (NumPy),-0.028201092,computed
+A padtest top border,padtest,padded row 0,0,CPU fp32 reference,0.0461756364,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,0,NNAPI observed,-0.0281982422,09-30 r4 dump got0
+A padtest top border,padtest,padded row 0,1,"input x[0,max(c-1,0)]",0.0461756364,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,1,"input x[1,max(c-1,0)]",-0.0581014641,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,1,requested SYMMETRIC (NumPy),0.0461756364,computed
+A padtest top border,padtest,padded row 0,1,REFLECT (NumPy),-0.0581014641,computed
+A padtest top border,padtest,padded row 0,1,CPU fp32 reference,0.0461756364,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,1,NNAPI observed,-0.0581054688,09-30 r4 dump got0
+A padtest top border,padtest,padded row 0,2,"input x[0,max(c-1,0)]",-0.0799053684,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,2,"input x[1,max(c-1,0)]",-0.028201092,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,2,requested SYMMETRIC (NumPy),-0.0799053684,computed
+A padtest top border,padtest,padded row 0,2,REFLECT (NumPy),-0.028201092,computed
+A padtest top border,padtest,padded row 0,2,CPU fp32 reference,-0.0799053684,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,2,NNAPI observed,-0.0281982422,09-30 r4 dump got0
+A padtest top border,padtest,padded row 0,3,"input x[0,max(c-1,0)]",-0.0179838426,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,3,"input x[1,max(c-1,0)]",-0.065470241,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,3,requested SYMMETRIC (NumPy),-0.0179838426,computed
+A padtest top border,padtest,padded row 0,3,REFLECT (NumPy),-0.065470241,computed
+A padtest top border,padtest,padded row 0,3,CPU fp32 reference,-0.0179838426,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,3,NNAPI observed,-0.0654907227,09-30 r4 dump got0
+A padtest top border,padtest,padded row 0,4,"input x[0,max(c-1,0)]",-0.018512046,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,4,"input x[1,max(c-1,0)]",-0.05150434,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,4,requested SYMMETRIC (NumPy),-0.018512046,computed
+A padtest top border,padtest,padded row 0,4,REFLECT (NumPy),-0.05150434,computed
+A padtest top border,padtest,padded row 0,4,CPU fp32 reference,-0.018512046,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,4,NNAPI observed,-0.0515136719,09-30 r4 dump got0
+A padtest top border,padtest,padded row 0,5,"input x[0,max(c-1,0)]",-0.058457043,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,5,"input x[1,max(c-1,0)]",0.00979049224,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,5,requested SYMMETRIC (NumPy),-0.058457043,computed
+A padtest top border,padtest,padded row 0,5,REFLECT (NumPy),0.00979049224,computed
+A padtest top border,padtest,padded row 0,5,CPU fp32 reference,-0.058457043,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,5,NNAPI observed,0.00978851318,09-30 r4 dump got0
+A padtest top border,padtest,padded row 0,6,"input x[0,max(c-1,0)]",-0.0927529335,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,6,"input x[1,max(c-1,0)]",0.0602314137,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,6,requested SYMMETRIC (NumPy),-0.0927529335,computed
+A padtest top border,padtest,padded row 0,6,REFLECT (NumPy),0.0602314137,computed
+A padtest top border,padtest,padded row 0,6,CPU fp32 reference,-0.0927529335,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,6,NNAPI observed,0.0602416992,09-30 r4 dump got0
+A padtest top border,padtest,padded row 0,7,"input x[0,max(c-1,0)]",-0.0334566012,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,7,"input x[1,max(c-1,0)]",0.0110936761,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,7,requested SYMMETRIC (NumPy),-0.0334566012,computed
+A padtest top border,padtest,padded row 0,7,REFLECT (NumPy),0.0110936761,computed
+A padtest top border,padtest,padded row 0,7,CPU fp32 reference,-0.0334566012,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,7,NNAPI observed,0.0110931396,09-30 r4 dump got0
+A padtest top border,padtest,padded row 0,8,"input x[0,max(c-1,0)]",0.0317734368,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,8,"input x[1,max(c-1,0)]",-0.0780317932,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,8,requested SYMMETRIC (NumPy),0.0317734368,computed
+A padtest top border,padtest,padded row 0,8,REFLECT (NumPy),-0.0780317932,computed
+A padtest top border,padtest,padded row 0,8,CPU fp32 reference,0.0317734368,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,8,NNAPI observed,-0.0780029297,09-30 r4 dump got0
+A padtest top border,padtest,padded row 0,9,"input x[0,max(c-1,0)]",0.0935511738,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,9,"input x[1,max(c-1,0)]",0.0175631642,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,9,requested SYMMETRIC (NumPy),0.0935511738,computed
+A padtest top border,padtest,padded row 0,9,REFLECT (NumPy),0.0175631642,computed
+A padtest top border,padtest,padded row 0,9,CPU fp32 reference,0.0935511738,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,9,NNAPI observed,0.0175628662,09-30 r4 dump got0
+A padtest top border,padtest,padded row 0,10,"input x[0,max(c-1,0)]",0.0421479233,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,10,"input x[1,max(c-1,0)]",0.00375736947,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,10,requested SYMMETRIC (NumPy),0.0421479233,computed
+A padtest top border,padtest,padded row 0,10,REFLECT (NumPy),0.00375736947,computed
+A padtest top border,padtest,padded row 0,10,CPU fp32 reference,0.0421479233,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,10,NNAPI observed,0.00375747681,09-30 r4 dump got0
+A padtest top border,padtest,padded row 0,11,"input x[0,max(c-1,0)]",-0.0987765715,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,11,"input x[1,max(c-1,0)]",0.0578381307,09-30 r4 dump in0
+A padtest top border,padtest,padded row 0,11,requested SYMMETRIC (NumPy),-0.0987765715,computed
+A padtest top border,padtest,padded row 0,11,REFLECT (NumPy),0.0578381307,computed
+A padtest top border,padtest,padded row 0,11,CPU fp32 reference,-0.0987765715,09-30 r4 dump want0
+A padtest top border,padtest,padded row 0,11,NNAPI observed,0.0578308105,09-30 r4 dump got0
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,0,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00663791038,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,1,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00580474455,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,2,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00461607613,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,3,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00361378305,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,4,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00258728117,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,5,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00170330331,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,6,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00103615038,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,7,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000578287989,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,8,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000299925916,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,9,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000140939839,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,10,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",6.55781478e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,11,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",3.34456563e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,12,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",1.40182674e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,13,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",1.10529363e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,14,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",1.33998692e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,15,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",1.28764659e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,0,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.14744359e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,1,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.1032989e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,2,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.64750963e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,3,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.63912773e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,4,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.45360827e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,5,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.35619193e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,6,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.25877559e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,7,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",9.66526568e-06,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,8,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",9.84501094e-06,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,9,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.15185976e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,10,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.08601525e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,11,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.23307109e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,12,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.10976398e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,13,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.10529363e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,14,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.33998692e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,15,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.28764659e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,0,"REFLECT model (NumPy) vs CPU fp32, max abs",0.00664159795,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,1,"REFLECT model (NumPy) vs CPU fp32, max abs",0.00580627192,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,2,"REFLECT model (NumPy) vs CPU fp32, max abs",0.00460817851,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,3,"REFLECT model (NumPy) vs CPU fp32, max abs",0.00360801816,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,4,"REFLECT model (NumPy) vs CPU fp32, max abs",0.00258593261,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,5,"REFLECT model (NumPy) vs CPU fp32, max abs",0.00170185976,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,6,"REFLECT model (NumPy) vs CPU fp32, max abs",0.001030338,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,7,"REFLECT model (NumPy) vs CPU fp32, max abs",0.000574378297,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,8,"REFLECT model (NumPy) vs CPU fp32, max abs",0.000294926576,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,9,"REFLECT model (NumPy) vs CPU fp32, max abs",0.000139459502,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,10,"REFLECT model (NumPy) vs CPU fp32, max abs",6.13164157e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,11,"REFLECT model (NumPy) vs CPU fp32, max abs",2.51177698e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,12,"REFLECT model (NumPy) vs CPU fp32, max abs",9.43988562e-06,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,13,"REFLECT model (NumPy) vs CPU fp32, max abs",3.25124711e-06,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,14,"REFLECT model (NumPy) vs CPU fp32, max abs",1.02305785e-06,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s32,cells from nearest edge,15,"REFLECT model (NumPy) vs CPU fp32, max abs",2.93832272e-07,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,0,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.021963276,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,1,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.0148476083,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,2,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00728827715,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,3,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00256011635,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,4,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000649265014,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,5,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000118400902,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,6,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",2.82377005e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,7,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",3.30097973e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,8,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",2.32979655e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,9,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",3.05660069e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,10,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",2.98321247e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,11,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",2.87164003e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,12,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",2.24094838e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,13,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",1.99899077e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,14,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",2.91019678e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,15,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",2.1789223e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,0,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.76565552e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,1,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",3.08416784e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,2,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.57380307e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,3,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.77869403e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,4,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.53915787e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,5,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.78875232e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,6,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.66171992e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,7,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",3.30097973e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,8,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.32979655e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,9,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",3.05660069e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,10,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.98321247e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,11,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.87164003e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,12,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.24094838e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,13,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",1.99899077e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,14,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.91019678e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,15,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",2.1789223e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,0,"REFLECT model (NumPy) vs CPU fp32, max abs",0.0219601411,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,1,"REFLECT model (NumPy) vs CPU fp32, max abs",0.0148492642,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,2,"REFLECT model (NumPy) vs CPU fp32, max abs",0.00727650709,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,3,"REFLECT model (NumPy) vs CPU fp32, max abs",0.00255586207,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,4,"REFLECT model (NumPy) vs CPU fp32, max abs",0.000651251525,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,5,"REFLECT model (NumPy) vs CPU fp32, max abs",0.000113530084,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,6,"REFLECT model (NumPy) vs CPU fp32, max abs",1.19982287e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,7,"REFLECT model (NumPy) vs CPU fp32, max abs",8.41915607e-07,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,8,"REFLECT model (NumPy) vs CPU fp32, max abs",3.7252903e-09,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,9,"REFLECT model (NumPy) vs CPU fp32, max abs",5.58793545e-09,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,10,"REFLECT model (NumPy) vs CPU fp32, max abs",3.7252903e-09,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,11,"REFLECT model (NumPy) vs CPU fp32, max abs",3.7252903e-09,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,12,"REFLECT model (NumPy) vs CPU fp32, max abs",7.4505806e-09,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,13,"REFLECT model (NumPy) vs CPU fp32, max abs",3.7252903e-09,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,14,"REFLECT model (NumPy) vs CPU fp32, max abs",7.4505806e-09,09-30 r4/r5 dumps
+B stencil error vs distance from edge,heat_s8,cells from nearest edge,15,"REFLECT model (NumPy) vs CPU fp32, max abs",3.7252903e-09,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,0,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.017242372,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,1,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.0103660077,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,2,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.004427284,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,3,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00140288472,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,4,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000378578901,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,5,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000293940306,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,6,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000292345881,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,7,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000277668238,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,8,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000305324793,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,9,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000308632851,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,10,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000334501266,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,11,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00024792552,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,12,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.00029361248,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,13,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000300228596,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,14,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000267699361,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,15,"MIRROR_PAD graph, NNAPI (observed) vs CPU fp32, max abs",0.000307202339,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,0,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000326812267,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,1,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000292152166,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,2,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000290930271,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,3,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000298917294,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,4,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000272601843,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,5,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000293940306,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,6,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000292345881,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,7,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000277668238,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,8,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000305324793,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,9,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000308632851,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,10,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000334501266,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,11,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.00024792552,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,12,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.00029361248,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,13,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000300228596,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,14,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000267699361,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,15,"edge-concat graph, NNAPI (repaired) vs CPU fp32, max abs",0.000307202339,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,0,"REFLECT model (NumPy) vs CPU fp32, max abs",0.0171877146,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,1,"REFLECT model (NumPy) vs CPU fp32, max abs",0.0103494674,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,2,"REFLECT model (NumPy) vs CPU fp32, max abs",0.00438205898,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,3,"REFLECT model (NumPy) vs CPU fp32, max abs",0.00132341683,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,4,"REFLECT model (NumPy) vs CPU fp32, max abs",0.000270724297,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,5,"REFLECT model (NumPy) vs CPU fp32, max abs",3.59863043e-05,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,6,"REFLECT model (NumPy) vs CPU fp32, max abs",3.36766243e-06,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,7,"REFLECT model (NumPy) vs CPU fp32, max abs",1.63912773e-07,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,8,"REFLECT model (NumPy) vs CPU fp32, max abs",2.98023224e-08,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,9,"REFLECT model (NumPy) vs CPU fp32, max abs",2.98023224e-08,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,10,"REFLECT model (NumPy) vs CPU fp32, max abs",5.96046448e-08,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,11,"REFLECT model (NumPy) vs CPU fp32, max abs",2.98023224e-08,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,12,"REFLECT model (NumPy) vs CPU fp32, max abs",2.98023224e-08,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,13,"REFLECT model (NumPy) vs CPU fp32, max abs",2.98023224e-08,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,14,"REFLECT model (NumPy) vs CPU fp32, max abs",2.98023224e-08,09-30 r4/r5 dumps
+B stencil error vs distance from edge,grayscott_s8,cells from nearest edge,15,"REFLECT model (NumPy) vs CPU fp32, max abs",2.98023224e-08,09-30 r4/r5 dumps

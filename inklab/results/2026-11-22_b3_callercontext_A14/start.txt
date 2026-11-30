@@ -1,0 +1,1 @@
+start 2026-11-21 18:00:22 +0000 thermal 0 battery 95 charging 1 iOS 27.0.1 benchThreadQoS DF

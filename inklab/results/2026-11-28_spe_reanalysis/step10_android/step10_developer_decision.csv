@@ -1,0 +1,22 @@
+device,workload,date,graphs,correct,wrong,unverified,failed,timing_only_fastest_b2b,timing_only_fastest_paced,fastest_without_wrong_b2b,fastest_without_wrong_paced,fastest_verified_correct_b2b,fastest_verified_correct_paced,changes
+POCO X6 Pro,heat_s32,09-22,heat_s32,litert-cpu,nnapi,gles;litert-gpu,,nnapi,nnapi,gles,gles,litert-cpu,litert-cpu,yes (b2b); yes (paced)
+POCO X6 Pro,heat_s8,09-22,heat_s8,litert-cpu,nnapi,gles,,nnapi,nnapi,gles,gles,litert-cpu,litert-cpu,yes (b2b); yes (paced)
+POCO X6 Pro,ink,09-22,ink,litert-cpu,nnapi,gles,,gles,gles,gles,gles,litert-cpu,litert-cpu,no
+POCO X6 Pro,grayscott_s8,09-24,grayscott_s8,litert-cpu,nnapi,gles,,gles,nnapi,gles,gles,litert-cpu,litert-cpu,yes (paced)
+POCO X6 Pro,heat_s8,09-24,heat_s8,litert-cpu,nnapi,gles,,nnapi,nnapi,gles,gles,litert-cpu,litert-cpu,yes (b2b); yes (paced)
+POCO X6 Pro,ink,09-30,ink;ink_i32,litert-cpu[r1],nnapi[r1];nnapi-fp32[r1];nnapi(i32)[r2];nnapi-fp32(i32)[r2],,,nnapi[r1],nnapi[r1],litert-cpu[r1],litert-cpu[r1],litert-cpu[r1],litert-cpu[r1],yes (b2b); yes (paced); only one correct path timed
+POCO X6 Pro,grayscott_s8,09-30,grayscott_s8;grayscott_s8_ec,nnapi(ec)[r5],nnapi[r3];nnapi[r4],,,nnapi[r4],nnapi[r4],nnapi(ec)[r5],nnapi(ec)[r5],nnapi(ec)[r5],nnapi(ec)[r5],yes (b2b); yes (paced); only one correct path timed
+POCO X6 Pro,heat_s32,09-30,heat_s32;heat_s32_ec,nnapi(ec)[r5],nnapi[r3];nnapi[r4],,,nnapi[r3],nnapi[r3],nnapi(ec)[r5],nnapi(ec)[r5],nnapi(ec)[r5],nnapi(ec)[r5],yes (b2b); yes (paced); only one correct path timed
+POCO X6 Pro,heat_s8,09-30,heat_s8;heat_s8_ec,nnapi(ec)[r5],nnapi[r3];nnapi[r4],,,nnapi[r4],nnapi(ec)[r5],nnapi(ec)[r5],nnapi(ec)[r5],nnapi(ec)[r5],nnapi(ec)[r5],yes (b2b); only one correct path timed
+POCO X6 Pro,grayscott_s8,10-02,grayscott_s8_ec,litert-cpu(ec)[r1];nnapi(ec)[r1];litert-gpu(ec)[r4],,,,nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],no
+POCO X6 Pro,heat_s32,10-02,heat_s32_ec,litert-cpu(ec)[r1];nnapi(ec)[r1];litert-gpu(ec)[r4],,,,nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],no
+POCO X6 Pro,heat_s8,10-02,heat_s8_ec,litert-cpu(ec)[r1];nnapi(ec)[r1];litert-gpu(ec)[r4],,,,nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],nnapi(ec)[r1],no
+POCO X6 Pro,ink,10-02,ink_i32_ec_fs,litert-cpu(i32_ec_fs)[r3];litert-gpu(i32_ec_fs)[r4],nnapi(i32_ec_fs)[r3],,,litert-cpu(i32_ec_fs)[r3],litert-cpu(i32_ec_fs)[r3],litert-cpu(i32_ec_fs)[r3],litert-cpu(i32_ec_fs)[r3],litert-cpu(i32_ec_fs)[r3],litert-cpu(i32_ec_fs)[r3],no
+Tab S7+,grayscott_s8,09-24,grayscott_s8,litert-cpu,,gles;nnapi,,gles,gles,gles,gles,litert-cpu,litert-cpu,no
+Tab S7+,heat_s32,09-24,heat_s32,litert-cpu,,gles;nnapi,,gles,gles,gles,gles,litert-cpu,litert-cpu,no
+Tab S7+,heat_s8,09-24,heat_s8,litert-cpu,,gles;nnapi,,gles,gles,gles,gles,litert-cpu,litert-cpu,no
+Tab S7+,ink,09-24,ink,litert-cpu,,gles,nnapi,gles,gles,gles,gles,litert-cpu,litert-cpu,no
+Tab S7+,grayscott_s8,10-03,grayscott_s8_ec,litert-cpu(ec)[r1];litert-gpu(ec)[r1];nnapi(ec)[r1],,,,litert-gpu(ec)[r1],litert-gpu(ec)[r1],litert-gpu(ec)[r1],litert-gpu(ec)[r1],litert-gpu(ec)[r1],litert-gpu(ec)[r1],no
+Tab S7+,heat_s8,10-03,heat_s8_ec,litert-cpu(ec)[r1];litert-gpu(ec)[r1];nnapi(ec)[r1],,,,litert-gpu(ec)[r1],litert-gpu(ec)[r1],litert-gpu(ec)[r1],litert-gpu(ec)[r1],litert-gpu(ec)[r1],litert-gpu(ec)[r1],no
+Tab S7+,ink,10-03,ink_i32_ec_fs,litert-cpu(i32_ec_fs)[r1];litert-gpu(i32_ec_fs)[r1];nnapi-fp32(i32_ec_fs)[r2],nnapi(i32_ec_fs)[r1];nnapi(i32_ec_fs)[r2],,,litert-cpu(i32_ec_fs)[r1],litert-cpu(i32_ec_fs)[r1],litert-cpu(i32_ec_fs)[r1],litert-cpu(i32_ec_fs)[r1],litert-cpu(i32_ec_fs)[r1],litert-cpu(i32_ec_fs)[r1],no
+Galaxy A56,ink,09-20,ink,litert-cpu,,gles;nnapi,litert-gpu,gles,gles,gles,gles,litert-cpu,litert-cpu,no

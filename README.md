@@ -1,19 +1,25 @@
-# Offloading real-time stencil simulations to mobile NPUs: code, models and measurements
+# Small stencil workloads on mobile NPUs at frame rate: code, models and measurements
 
 Archive for the paper
 
-> J. T. Tarigan and R. F. Rahmat. Offloading Real-Time Stencil Simulations to
-> Mobile Neural Processing Units: Overhead, Placement, and Correctness.
-> Submitted to the Journal of Systems Architecture.
+> J. T. Tarigan and R. F. Rahmat. Benchmarking Small Stencil Workloads on
+> Mobile Neural Processing Units at Frame Rate. Submitted to Software: Practice
+> and Experience.
 
-Archive DOI: [10.5281/zenodo.23142544](https://doi.org/10.5281/zenodo.23142544)
+Version 1.1 adds the idle-gap sweep and the caller-context runs (November 2026),
+their per-call logs and analysis scripts, the provenance manifest of every
+session (`results/manifest.csv`, `results/COVERAGE.md`) and a minimal
+standalone reproducer (`reproducer/`). Version 1.0 was the archive of an
+earlier, unpublished manuscript on the same measurements.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23142544.svg)](https://doi.org/10.5281/zenodo.23142544)
+Archive DOI: assigned on publication
 
 It holds the benchmark harnesses for macOS, iOS and Android, the scripts that
 build the Core ML and LiteRT graphs, the compiled models, the recorded fluid
 traces, and every measurement the paper reports, together with the analysis
 scripts that turn the measurements into the paper's tables and figures.
+The data behind each figure and table of the paper is also in its
+Supporting Information (File S2).
 
 ## Layout
 
@@ -22,9 +28,11 @@ Everything sits under `inklab/`, the folder the scripts expect.
 | Path | Contents |
 | --- | --- |
 | `inklab/ink_kernels.metal` | The six Metal compute kernels of the game's ink bath (stable fluids on a 128x256 grid), copied verbatim. This is the GPU path every other path is compared with. |
+| `inklab/ink_kernels_2026-10-08.metal` | The same kernels in the version the November 2026 InkBench builds ran: `ink_divergence` adds an expansion source that is zero for the benchmark's splats, so outputs are identical (the file header gives the detail). |
 | `inklab/trace/` | Graph builders: `coreml_graph.py` (one step), `unroll_graph.py` (K steps per submission), `stencil_graph.py` (heat, Gray-Scott), `tflite_graph.py` (LiteRT graphs and their Android variants), `surrogate.py` (learned pressure solve). `reference.py` is the float32 NumPy step. `main.swift` and `run.sh` run the Metal kernels headlessly and record golden traces (`trace_*/`). `gameplay_*.json` are recorded gameplay event streams. Also the Core ML packages (`*.mlpackage`) and the fidelity, lag and figure scripts. |
-| `inklab/netime/` | Mac harnesses: `main.swift` (Core ML, time per submission), `metaltime.swift` (standalone Metal), `placement.swift` (Core ML compute plan), the sweep scripts, the compiled models (`*.mlmodelc`) and the analysis: `costmodel.py`, `ladder.py`, `bootstrap_ci.py`. |
-| `inklab/ios/` | InkBench for iPhone and iPad (the Mac protocol on device); `prepare.sh` bundles the models and kernels. |
+| `inklab/netime/` | Mac harnesses: `main.swift` (Core ML, time per submission), `metaltime.swift` (standalone Metal), `placement.swift` (Core ML compute plan), `probe.swift` and `probe2.swift` (operator probes), the sweep scripts, the compiled models (`*.mlmodelc`) and the analysis: `costmodel.py`, `ladder.py`, `bootstrap_ci.py`, `gapsweep.py` (idle-gap sweep), `callerctx.py` (caller-context cells), `spe_steps.py` and `spe_app.py` (the paper's tables from the raw CSVs), `manifest.py` (session manifest and coverage matrix). |
+| `inklab/reproducer/` | A minimal standalone reproducer (Foundation and Core ML only): one model timed back to back, with a 33 ms sleep and with a 33 ms busy wait before each call. Runs on a Mac from the command line or inside any iOS app; see its README. |
+| `inklab/ios/` | InkBench for iPhone and iPad (the Mac protocol on device, plus the idle-gap sweep `gaps` and the caller-context cells `gaps2`, every call logged); `prepare.sh` bundles the models and kernels. |
 | `inklab/device/` | `run_phone.sh` builds, installs, runs and pulls InkBench; `game_frames.py` analyses the in-game frame-time CSVs. |
 | `inklab/android/` | InkBench for Android: LiteRT on the CPU (XNNPACK), NNAPI, the GPU delegate, the QNN delegate, and a hand-written OpenGL ES 3.1 port of the kernels. Also the LiteRT models (`models/`), `run_android.sh`, and the output-check tools `ink_dump.py` and `dump_check.py`. |
 | `inklab/energy/` | `powermetrics` scripts for the energy measurements on the Mac. |
@@ -81,6 +89,12 @@ Each script documents its usage in its header.
 | `results/2026-09-30_pocox6pro_D8300_checks/` | POCO X6 Pro (2311DRK48G, MediaTek Dimensity 8300 / MT6897), Android 16 (HyperOS 3), 2026-09-30 |
 | `results/2026-10-02_pocox6pro_D8300_clean/` | POCO X6 Pro (2311DRK48G, MediaTek Dimensity 8300 / MT6897), Android 16 (HyperOS 3), 2026-10-02 |
 | `results/2026-10-03_tabS7plus_SD865plus_ec/` | Galaxy Tab S7+ (SM-T975, Qualcomm SM8250 / Snapdragon 865+), Android 13, 2026-10-03 |
+| `results/2026-11-16_litert_fidelity/` | LiteRT graph fidelity vs the NumPy reference (2026-11-16, Apple M5, TFLite CPU float32) |
+| `results/2026-11-17_reanalysis/` | Re-analysis of existing logs for an earlier manuscript revision (2026-11-17, no new runs) |
+| `results/2026-11-22_b3_callercontext_A14/` | B3 caller-context cells, iPhone 12 (A14), 2026-11-22 01:00-01:12 WIB |
+| `results/2026-11-22_gapsweep_A14_A17Pro/` | Idle-gap sweep, iPhone 12 (A14) and iPhone 15 Pro (A17 Pro), 2026-11-22 00:11-00:33 WIB |
+| `results/2026-11-28_b4_callercontext_A17Pro/` | B4 caller-context cells, iPhone 15 Pro (A17 Pro), 2026-11-28 07:50-08:02 WIB |
+| `results/2026-11-28_spe_reanalysis/` | SPE re-analysis, study plan steps 3-11 (2026-11-28, no device, no new data) |
 
 ## Licenses
 

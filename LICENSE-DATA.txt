@@ -4,5 +4,5 @@ Attribution 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/legalcode
 
 Attribution: J. T. Tarigan and R. F. Rahmat (2026), code, models and
-measurements for "Offloading Real-Time Stencil Simulations to Mobile Neural
-Processing Units: Overhead, Placement, and Correctness", https://doi.org/10.5281/zenodo.23142544.
+measurements for "Benchmarking Small Stencil Workloads on Mobile Neural
+Processing Units at Frame Rate".

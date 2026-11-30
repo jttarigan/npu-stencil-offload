@@ -1,7 +1,8 @@
 {
-  "title": "Offloading real-time stencil simulations to mobile NPUs: code, models and measurements",
+  "title": "Small stencil workloads on mobile NPUs at frame rate: code, models and measurements",
+  "version": "1.1",
   "upload_type": "software",
-  "description": "<p>Benchmark harnesses (macOS, iOS, Android), Core ML and LiteRT graph builders, compiled models, recorded fluid traces and every measurement for the paper <em>Offloading Real-Time Stencil Simulations to Mobile Neural Processing Units: Overhead, Placement, and Correctness</em> (J. T. Tarigan and R. F. Rahmat, submitted to the Journal of Systems Architecture).</p><p>Code: PolyForm Noncommercial License 1.0.0. Data, models, traces and documentation: CC BY 4.0. See README.md.</p>",
+  "description": "<p>Benchmark harnesses (macOS, iOS, Android), Core ML and LiteRT graph builders, compiled models, recorded fluid traces, per-call logs, a session manifest, a minimal standalone reproducer and every measurement for the paper <em>Benchmarking Small Stencil Workloads on Mobile Neural Processing Units at Frame Rate</em> (J. T. Tarigan and R. F. Rahmat, submitted to Software: Practice and Experience).</p><p>Code: PolyForm Noncommercial License 1.0.0. Data, models, traces and documentation: CC BY 4.0. See README.md.</p>",
   "creators": [
     {
       "name": "Tarigan, Jos Timanta",
@@ -24,6 +25,8 @@
     "Core ML",
     "LiteRT",
     "NNAPI",
-    "mobile GPU"
+    "mobile GPU",
+    "benchmarking",
+    "frame rate"
   ]
 }

@@ -1,6 +1,7 @@
 """Compare the game's ink backends from the per-frame CSVs one device wrote.
 
     python3 game_frames.py <dir with perf_*_ink-*.csv> [--md]
+    python3 game_frames.py <dir> --steps     (async runs: the fluid's delivered step rate)
 
 Each CSV is one full game (perf_<t>_fx<N>_ink-<backend>.csv; backends off,
 gpu, npu, npu4, npua = neural engine off the render thread). Frames are split into PLAY and FINALE by instance count, with
@@ -49,8 +50,42 @@ def summarise(rows):
         "over": 100 * sum(f > 1.5 * period for f in fm) / len(fm),
     }
 
+def steps(path):
+    """Delivered fluid steps of one async (`npua`) run, per phase (added 2026-11-17 for the PMC revision).
+
+    In async mode (the game's asynchronous ink advance) a frame's inkMs is non-zero only when it LAUNCHES a step
+    (frameMs = 0 otherwise), and a launch needs the previous step finished, so launches = steps delivered.
+    A tick due while the worker is busy is taken late and the backlog is dropped ("the fluid slows, the
+    frame does not"). The fluid clock is the frame dt clamped to 50 ms (same clamp in every backend), so the
+    intended step count is 30 Hz times the summed clamped dt; intended minus delivered = ticks lost.
+    The log does not hold event-to-display delay or field age."""
+    fx, backend, rows = load(path)
+    thr = FINALE.get(fx, 1000)
+    out = []
+    for phase, sel in (("play", [r for r in rows if r["instances"] < thr]),
+                       ("finale", [r for r in rows if r["instances"] >= thr]), ("all", rows)):
+        if not sel:
+            continue
+        launches = [r["t"] for r in sel if r["inkMs"] > 0]
+        wall = sum(r["frameMs"] for r in sel) / 1000
+        fluid_clock = sum(min(r["frameMs"] / 1000, 0.05) for r in sel)
+        intended = 30 * fluid_clock
+        gaps = [b - a for a, b in zip(launches, launches[1:])]
+        out.append((phase, len(sel), wall, len(launches), len(launches) / wall, intended,
+                    100 * (intended - len(launches)) / intended, max(gaps) * 1000 if gaps else float("nan")))
+    return backend, out
+
 def main():
     d = sys.argv[1]; md = "--md" in sys.argv
+    if "--steps" in sys.argv:
+        files = sorted(glob.glob(os.path.join(d, "**", "perf_*_ink-npua.csv"), recursive=True))
+        print("file\tphase\tframes\tseconds\tsteps delivered\tsteps/s\tsteps intended (30 Hz x clamped dt)"
+              "\tlost %\tlongest gap ms")
+        for f in files:
+            _, out = steps(f)
+            for ph, n, wall, k, rate, want, lost, gap in out:
+                print(f"{os.path.relpath(f, d)}\t{ph}\t{n}\t{wall:.1f}\t{k}\t{rate:.2f}\t{want:.0f}\t{lost:.1f}\t{gap:.0f}")
+        return
     files = sorted(glob.glob(os.path.join(d, "**", "perf_*_ink-*.csv"), recursive=True))
     if not files:
         sys.exit(f"no perf_*_ink-*.csv under {d}")

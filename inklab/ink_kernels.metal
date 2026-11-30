@@ -1,7 +1,9 @@
 // Ink-bath fluid kernels of the game measured in the paper: classic stable
 // fluids (Stam 1999) on a 128x256 grid, run as a compute prepass of about
 // thirty dispatches per step. Copied verbatim from the game's shader source,
-// which did not change between 2026-08-16 and the end of the measurements.
+// which did not change between 2026-08-16 and 2026-10-07: the version every
+// September and October session ran. See ink_kernels_2026-10-08.metal for
+// the version the November sessions ran.
 // Velocity is in texels per second; splats are gaussian dye drops and impulses.
 #include <metal_stdlib>
 using namespace metal;

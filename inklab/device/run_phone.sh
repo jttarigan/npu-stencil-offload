@@ -93,7 +93,7 @@ case "${1:-}" in
   bench)
     ./inklab/ios/prepare.sh
     build_install inklab/ios/InkBench.xcodeproj InkBench com.smoketest.inkbench
-    xcrun devicectl device process launch --device "$UDID" com.smoketest.inkbench ${2:+$2} 2>&1 | tail -2
+    xcrun devicectl device process launch --terminate-existing --device "$UDID" com.smoketest.inkbench ${2:+$2} 2>&1 | tail -2   # code review
     echo "== InkBench running (~15 min; ~3 min with quick). Keep the phone unlocked, screen on."
     echo "   When the screen shows DONE: ./inklab/device/run_phone.sh bench-pull"
     exit 0 ;;

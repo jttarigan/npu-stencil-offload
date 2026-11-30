@@ -26,6 +26,48 @@ let workloads: [(stem: String, kernel: String, sweeps: Int)] = [
     ("grayscott_128x256_s8_fp16", "grayscott", 8),
 ]
 let ks = [1, 2, 4, 8]
+// "gaps": the idle-gap sweep (SPE plan B1/B2, 2026-11-22). K = 1, ink and heat s32; Core ML ne and cpu,
+// Metal wall + GPU execution; an idle gap of 0, 1, 4, 16, 33 or 100 ms after every call (usleep), plus
+// one 33 ms cell where the calling thread spins instead of sleeping; 300 calls per cell, EVERY call
+// logged; 2 repeats with the gap order shuffled per repeat (fixed seed). Then the standard ink NE
+// cells (K = 1, 2, 4, 8, back to back 3 x 300 and paced 2 x 10 s) as a second session.
+let gapsMode = CommandLine.arguments.contains("gaps")
+let gapList: [(ms: Double, spin: Bool)] = [(0, false), (1, false), (4, false), (16, false), (33, false), (100, false), (33, true)]
+// "gaps2": caller-context cells (SPE plan B3, 2026-11-22, from the round-2 reviews). K = 1; ink NE, heat
+// s32 NE, ink CPU; no long warm-up (20 calls per path, 2 s settle per cell); 3 blocks x 150 calls per cell,
+// path and condition order shuffled per block with a different seed each block. Every call logged with its
+// start time, the measured wait before it and the calling thread's QoS class.
+let gaps2Mode = CommandLine.arguments.contains("gaps2")
+enum G2: String { case sleep, spin, prespin, helper, render, queue }
+struct G2Cond { let name: String; let mode: G2; let gap: Double; let pre: Double; let qos: QualityOfService? }
+let g2Period = 1000.0 / 30   // ms: deadline pacing, every paced cell has the same call rate
+let g2Conds: [G2Cond] = [
+    G2Cond(name: "b2b", mode: .sleep, gap: 0, pre: 0, qos: nil),
+    G2Cond(name: "sleep", mode: .sleep, gap: g2Period, pre: 0, qos: nil),
+    G2Cond(name: "spin", mode: .spin, gap: g2Period, pre: 0, qos: nil),
+    G2Cond(name: "sleep_qosUI", mode: .sleep, gap: g2Period, pre: 0, qos: .userInteractive),
+    G2Cond(name: "sleep_qosUtility", mode: .sleep, gap: g2Period, pre: 0, qos: .utility),
+    G2Cond(name: "helper", mode: .helper, gap: g2Period, pre: 0, qos: nil),
+    G2Cond(name: "render60", mode: .render, gap: g2Period, pre: 2, qos: nil),
+    G2Cond(name: "queueIN", mode: .queue, gap: g2Period, pre: 0, qos: .userInitiated),
+]
+func cpuThreadNs() -> UInt64 { var t = timespec(); clock_gettime(CLOCK_THREAD_CPUTIME_ID, &t); return UInt64(t.tv_sec) * 1_000_000_000 + UInt64(t.tv_nsec) }
+func cpuProcNs() -> UInt64 { var t = timespec(); clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &t); return UInt64(t.tv_sec) * 1_000_000_000 + UInt64(t.tv_nsec) }
+final class Flag { private let l = NSLock(); private var v = false
+    func set(_ b: Bool) { l.lock(); v = b; l.unlock() }
+    func get() -> Bool { l.lock(); defer { l.unlock() }; return v } }
+func qosName() -> String {
+    switch qos_class_self() {
+    case QOS_CLASS_USER_INTERACTIVE: return "UI"; case QOS_CLASS_USER_INITIATED: return "IN"
+    case QOS_CLASS_DEFAULT: return "DF"; case QOS_CLASS_UTILITY: return "UT"
+    case QOS_CLASS_BACKGROUND: return "BG"; default: return "UN" }
+}
+func spinFor(_ ms: Double) { if ms <= 0 { return }; let end = now() + UInt64(ms * 1e6); while now() < end {} }
+func sleepFor(_ ms: Double) { if ms > 0 { usleep(UInt32(ms * 1000)) } }
+func battery() -> Int { let l = UIDevice.current.batteryLevel; return l < 0 ? -1 : Int((l * 100).rounded()) }   // -1 if unknown (code review M3)
+struct SplitMix64 { var s: UInt64
+    mutating func next() -> UInt64 { s &+= 0x9E3779B97F4A7C15; var z = s
+        z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9; z = (z ^ (z >> 27)) &* 0x94D049BB133111EB; return z ^ (z >> 31) } }
 
 func deviceModel() -> String {
     var s = utsname(); uname(&s)
@@ -127,8 +169,10 @@ final class MetalRunner {
             }
         }
         e.endEncoding(); cb.commit(); cb.waitUntilCompleted()
-        gpuSec += cb.gpuEndTime - cb.gpuStartTime
+        lastGpu = cb.gpuEndTime - cb.gpuStartTime
+        gpuSec += lastGpu
     }
+    var lastGpu = 0.0
 }
 
 // MARK: - protocol
@@ -143,7 +187,11 @@ final class Bench {
     init(log: @escaping (String) -> Void) throws {
         self.log = log
         reps = quick ? 1 : 3; pacedReps = quick ? 1 : 2; calls = quick ? 50 : 300; pacedSeconds = quick ? 3 : 10
-        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        var docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        if gapsMode || gaps2Mode {   // every gap launch gets its own folder, so no launch is judged by an older report
+            docs = docs.appendingPathComponent("\(gaps2Mode ? "gaps2" : "gaps")_\(Int(Date().timeIntervalSince1970))\(quick ? "_quick" : "")")
+            try FileManager.default.createDirectory(at: docs, withIntermediateDirectories: true)
+        }
         out = docs.appendingPathComponent("bench_\(deviceModel())_\(Int(Date().timeIntervalSince1970))\(quick ? "_quick" : "").csv")
         try "device,workload,K,units,mode,rep,ms_per_submission,thermal\n".write(to: out, atomically: true, encoding: .utf8)
         lib = try dev.makeLibrary(source: benchKernelSource, options: nil)
@@ -200,10 +248,193 @@ final class Bench {
         log("placement: \(offNE) of \(workloads.count * ks.count) models not fully on the neural engine")
     }
 
+    /// Idle-gap sweep: one CSV row per call.
+    func gaps() {
+        let gout = out.deletingLastPathComponent().appendingPathComponent(
+            out.lastPathComponent.replacingOccurrences(of: "bench_", with: "gaps_"))
+        var text = "device,workload,K,units,gap_ms,wait,rep,order,i,ms,thermal,battery\n"
+        func flush() { try? text.write(to: gout, atomically: true, encoding: .utf8) }
+        let n = quick ? 30 : 300, gapReps = quick ? 1 : 2
+        func idle(_ g: (ms: Double, spin: Bool)) {
+            if g.ms <= 0 { return }
+            if g.spin { let end = now() + UInt64(g.ms * 1e6); while now() < end {} }
+            else { usleep(UInt32(g.ms * 1000)) }
+        }
+        // Warm-up (LAB.md: ip15p timings ran slow for the first ~4 min at some session starts): ink on the NE
+        // back to back for 240 s, before anything is logged; the start state goes to start.txt.
+        let warmSec = quick ? 5.0 : 240.0
+        try? "start \(Date()) thermal \(thermal()) battery \(battery()) charging \(UIDevice.current.batteryState.rawValue) iOS \(UIDevice.current.systemVersion)\n"
+            .write(to: out.deletingLastPathComponent().appendingPathComponent("start.txt"), atomically: true, encoding: .utf8)
+        log("warm-up \(Int(warmSec)) s, thermal \(thermal()), battery \(battery())")
+        if let r = try? CoreMLRunner(url: url(workloads[0].stem, 1), units: "ne") {
+            let end = now() + UInt64(warmSec * 1e9); var c = 0
+            while now() < end { try? r.submit(); c += 1 }
+            log("warm-up done, \(c) calls, thermal \(thermal())")
+        }
+        var rng = SplitMix64(s: 0x5EED_0B1)
+        for w in workloads where w.stem.hasPrefix("ink") || w.stem.hasPrefix("heat_128x256_s32") {
+            for units in ["ne", "cpu", "metal"] {
+                var coreml: CoreMLRunner? = nil, metal: MetalRunner? = nil
+                do {
+                    if units == "metal" { metal = try MetalRunner(dev: dev, lib: lib, kernel: w.kernel, sweeps: w.sweeps, K: 1) }
+                    else { coreml = try CoreMLRunner(url: url(w.stem, 1), units: units) }
+                    for _ in 0..<20 { if let m = metal { m.submit() } else { try coreml!.submit() } }
+                    for rep in 1...gapReps {
+                        var order = Array(gapList.indices)
+                        for i in stride(from: order.count - 1, to: 0, by: -1) { order.swapAt(i, Int(rng.next() % UInt64(i + 1))) }
+                        for (pos, gi) in order.enumerated() {
+                            let g = gapList[gi]
+                            for i in 0..<n {
+                                idle(g)
+                                let a = now()
+                                if let m = metal { m.submit() } else { try coreml!.submit() }
+                                let ms = Double(now() - a) / 1e6
+                                let wait = g.spin ? "spin" : "sleep"
+                                text += "\"\(deviceModel())\",\(w.stem),1,\(units),\(g.ms),\(wait),\(rep),\(pos),\(i),\(String(format: "%.4f", ms)),\(thermal()),\(battery())\n"
+                                if let m = metal {
+                                    text += "\"\(deviceModel())\",\(w.stem),1,metal-exec,\(g.ms),\(wait),\(rep),\(pos),\(i),\(String(format: "%.4f", m.lastGpu * 1e3)),\(thermal()),\(battery())\n"
+                                }
+                            }
+                            flush()
+                        }
+                        log("G \(w.stem.split(separator: "_").first!) \(units) rep \(rep) done, thermal \(thermal()), battery \(battery())")
+                    }
+                } catch { log("FAIL gaps \(w.stem) \(units): \(error)") }
+            }
+        }
+        flush()
+        // The standard ink NE cells, as a second session of the September sweep.
+        let ink = workloads[0]
+        for k in ks {
+            do {
+                let r = try CoreMLRunner(url: url(ink.stem, k), units: "ne")
+                for _ in 0..<20 { try r.submit() }
+                for rep in 1...reps { row(ink.stem, k, "ne", "b2b", rep, try b2b { try r.submit() }) }
+                for rep in 1...pacedReps { row(ink.stem, k, "ne", "paced", rep, try paced(k) { try r.submit() }) }
+            } catch { log("FAIL std \(ink.stem) K=\(k): \(error)") }
+            log("S ink K=\(k) done, thermal \(thermal()), battery \(battery())")
+        }
+        try? "done \(Date())\n".write(to: out.deletingLastPathComponent().appendingPathComponent("DONE.txt"), atomically: true, encoding: .utf8)
+        log("DONE gaps \(out.deletingLastPathComponent().lastPathComponent)")
+    }
+
+    /// Caller-context cells (B3, study plan): one CSV row per call. Paced cells use deadlines on a
+    /// 33.3 ms period; each cell first runs its own pattern for 60 unlogged calls (2 s).
+    func gaps2() {
+        let dir = out.deletingLastPathComponent()
+        let gout = dir.appendingPathComponent(out.lastPathComponent.replacingOccurrences(of: "bench_", with: "gaps2_"))
+        // code review M3: Low Power Mode and the post-warm-up state are logged (start.txt, line 2 after the warm-up).
+        func state() -> String { "thermal \(thermal()) battery \(battery()) charging \(UIDevice.current.batteryState.rawValue) lowPower \(ProcessInfo.processInfo.isLowPowerModeEnabled ? 1 : 0)" }
+        let startLine = "start \(Date()) \(state()) iOS \(UIDevice.current.systemVersion) benchThreadQoS \(qosName())\n"
+        try? startLine.write(to: dir.appendingPathComponent("start.txt"), atomically: true, encoding: .utf8)
+        var text = "device,workload,units,cond,mode,period_ms,block,order,i,t_start_ms,wait_ms,ms,cpu_thread_ms,cpu_proc_ms,qos,thermal,battery\n"
+        let textLock = NSLock()
+        func add(_ s: String) { textLock.lock(); text += s; textLock.unlock() }
+        // code review B1/M4: failed predictions and failed CSV writes are counted; DONE.txt only when both are 0.
+        var fails = 0, writeFails = 0, firstError = ""
+        func fail(_ e: Error) { textLock.lock(); if fails == 0 { firstError = "\(e)" }; fails += 1; textLock.unlock() }
+        func flush() { textLock.lock(); let t = text; textLock.unlock()
+            do { try t.write(to: gout, atomically: true, encoding: .utf8) } catch { textLock.lock(); writeFails += 1; textLock.unlock() } }
+        let n = quick ? 20 : 200, blocks = quick ? 1 : 3, settle = quick ? 10 : 60
+        let paths: [(stem: String, units: String)] = [("ink_unroll_128x256_j26_fp16", "ne"),
+            ("heat_128x256_s32_fp16", "ne"), ("ink_unroll_128x256_j26_fp16", "cpu")]
+        var runners: [CoreMLRunner] = []
+        for p in paths {
+            do { let r = try CoreMLRunner(url: url(p.stem, 1), units: p.units); for _ in 0..<20 { try r.submit() }; runners.append(r) }
+            catch { log("FAIL load \(p.stem) \(p.units): \(error)"); return }
+        }
+        // Short warm-up instead of B1's 240 s: 10 s of paced calls per path, not logged.
+        for r in runners { let end = now() + UInt64((quick ? 1.0 : 10.0) * 1e9); var nx = now()
+            while now() < end { do { try r.submit() } catch { fail(error) }; nx += UInt64(g2Period * 1e6); let t = now(); if nx > t { usleep(UInt32((nx - t) / 1000)) } } }
+        try? (startLine + "warmed \(Date()) \(state())\n").write(to: dir.appendingPathComponent("start.txt"), atomically: true, encoding: .utf8)
+        let t0 = now()
+        log("gaps2: \(g2Conds.count) cells x \(paths.count) paths x \(blocks) blocks x \(n) calls, thermal \(thermal()), battery \(battery())")
+        for b in 1...blocks {
+            var rng = SplitMix64(s: 0xB3B3_0000 &+ UInt64(b) &* 7919)
+            func shuffled<T>(_ a: [T]) -> [T] { var a = a
+                for i in stride(from: a.count - 1, to: 0, by: -1) { a.swapAt(i, Int(rng.next() % UInt64(i + 1))) }; return a }
+            for pi in shuffled(Array(paths.indices)) {
+                let p = paths[pi], r = runners[pi]
+                for (pos, c) in shuffled(g2Conds).enumerated() {
+                    let total = settle + n
+                    func record(_ i: Int, _ w0: UInt64, _ a: UInt64, _ z: UInt64, _ ct: UInt64, _ cp: UInt64) {
+                        if i < settle { return }
+                        add("\"\(deviceModel())\",\(p.stem),\(p.units),\(c.name),\(c.mode.rawValue),\(String(format: "%.2f", c.gap)),\(b),\(pos),\(i - settle)," +
+                            "\(String(format: "%.3f", Double(a - t0) / 1e6)),\(String(format: "%.3f", Double(a - w0) / 1e6)),\(String(format: "%.4f", Double(z - a) / 1e6))," +
+                            "\(String(format: "%.4f", Double(ct) / 1e6)),\(String(format: "%.4f", Double(cp) / 1e6)),\(qosName()),\(thermal()),\(battery())\n")
+                    }
+                    func call(_ i: Int, _ w0: UInt64) {
+                        let a = now(), c0 = cpuThreadNs(), p0 = cpuProcNs()
+                        do { try r.submit() } catch { fail(error); return }   // a failed call is not a timing
+                        let z = now(); record(i, w0, a, z, cpuThreadNs() - c0, cpuProcNs() - p0)
+                    }
+                    let period = UInt64(c.gap * 1e6)
+                    func paced(spin: Bool) {   // deadline pacing on the current thread; a late call moves the
+                        var next = now()           // schedule (no catch-up bursts, e.g. utility QoS oversleeps)
+                        for i in 0..<total {
+                            let w0 = now()
+                            if period > 0 {
+                                if spin { while now() < next {} } else { let t = now(); if next > t { usleep(UInt32((next - t) / 1000)) } }
+                                next = max(next, now()) + period
+                            }
+                            call(i, w0)
+                        }
+                    }
+                    switch c.mode {
+                    case .sleep:
+                        if let q = c.qos {
+                            let done = DispatchSemaphore(value: 0)
+                            let t = Thread { paced(spin: false); done.signal() }; t.qualityOfService = q; t.start(); done.wait()
+                        } else { paced(spin: false) }
+                    case .spin: paced(spin: true)
+                    case .prespin: paced(spin: false)
+                    case .helper:
+                        let stop = Flag(), gone = DispatchSemaphore(value: 0)
+                        let h = Thread { while !stop.get() {}; gone.signal() }; h.start()
+                        paced(spin: false); stop.set(true); gone.wait()   // code review m2
+                    case .render:
+                        // 60 Hz frames: 2 ms of work at the start of each frame; the call after the work on every
+                        // second frame (30 Hz); sleep to the next frame boundary.
+                        let frame = UInt64(1e9 / 60); var f: UInt64 = 0, i = 0
+                        let base = now()
+                        while i < total {
+                            let w0 = now(); spinFor(c.pre)
+                            if f % 2 == 0 { call(i, w0); i += 1 }
+                            f += 1; let next = base + f * frame; let t = now(); if next > t { usleep(UInt32((next - t) / 1000)) }
+                        }
+                    case .queue:
+                        // The game's async pattern: the caller dispatches to a serial queue on the deadline and sleeps.
+                        let q = DispatchQueue(label: "inkbench.async", qos: .userInitiated)
+                        var next = now()
+                        for i in 0..<total {
+                            let t = now(); if next > t { usleep(UInt32((next - t) / 1000)) }; next = max(next, now()) + period
+                            let issued = now()
+                            q.async { call(i, issued) }
+                        }
+                        q.sync {}
+                    }
+                    flush()
+                }
+                log("B3 block \(b) \(p.stem.split(separator: "_").first!) \(p.units) done, thermal \(thermal()), battery \(battery())")
+            }
+        }
+        flush()
+        if fails == 0 && writeFails == 0 {
+            try? "done \(Date()) \(state())\n".write(to: dir.appendingPathComponent("DONE.txt"), atomically: true, encoding: .utf8)
+            log("DONE gaps2 \(dir.lastPathComponent)")
+        } else {
+            try? "FAILED \(Date()) predictionFailures \(fails) writeFailures \(writeFails) first \(firstError)\n"
+                .write(to: dir.appendingPathComponent("FAIL.txt"), atomically: true, encoding: .utf8)
+            log("FAILED gaps2: \(fails) prediction failures, \(writeFails) write failures, first: \(firstError)")
+        }
+    }
+
     func run() {
-        log("InkBench on \(deviceModel()), iOS \(UIDevice.current.systemVersion)\(quick ? " (quick)" : "")")
+        log("InkBench on \(deviceModel()), iOS \(UIDevice.current.systemVersion)\(quick ? " (quick)" : "")\(gapsMode ? " GAPS" : "")\(gaps2Mode ? " GAPS2" : "")")
         placement()
         if CommandLine.arguments.contains("placement") { log("DONE placement only"); return }
+        if gaps2Mode { gaps2(); return }
+        if gapsMode { gaps(); return }
         // Phase A
         for w in workloads { for k in ks {
             for units in ["ne", "gpu", "cpu"] {
@@ -270,6 +501,7 @@ final class ViewController: UIViewController {
         label.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(label)
         UIApplication.shared.isIdleTimerDisabled = true
+        UIDevice.current.isBatteryMonitoringEnabled = true
         Thread {
             do { try Bench(log: self.show).run() } catch { self.show("FAIL setup: \(error)") }
         }.start()

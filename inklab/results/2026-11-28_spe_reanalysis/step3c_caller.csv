@@ -1,0 +1,97 @@
+chip,run,workload,path,baseline,quantity,median,min,max
+A14,B3 11-22,ink,ne,pooled,Caller spins,0.9798,0.9761,0.9802
+A14,B3 11-22,ink,ne,pooled,Helper thread spins,0.9735,0.9732,0.9745
+A14,B3 11-22,ink,ne,pooled,User-interactive priority,0.0311,0.0243,0.0318
+A14,B3 11-22,ink,ne,pooled,Frame-like work,0.0171,0.0148,0.0268
+A14,B3 11-22,ink,ne,pooled,Serial queue,0.0248,0.0201,0.0306
+A14,B3 11-22,ink,ne,pooled,Thread CPU over extra wall time,0.9567,0.9529,0.9567
+A14,B3 11-22,ink,ne,pooled,Penalty sleep - b2b (ms),8.0909,8.0495,8.0982
+A14,B3 11-22,ink,ne,pooled,Sleep over b2b,7.9873,7.9653,8.0236
+A14,B3 11-22,ink,ne,settled,Caller spins,0.9790,0.9761,0.9799
+A14,B3 11-22,ink,ne,settled,Helper thread spins,0.9731,0.9723,0.9747
+A14,B3 11-22,ink,ne,settled,User-interactive priority,0.0311,0.0243,0.0319
+A14,B3 11-22,ink,ne,settled,Frame-like work,0.0171,0.0148,0.0268
+A14,B3 11-22,ink,ne,settled,Serial queue,0.0247,0.0201,0.0306
+A14,B3 11-22,ink,ne,settled,Thread CPU over extra wall time,0.9558,0.9529,0.9567
+A14,B3 11-22,ink,ne,settled,Penalty sleep - b2b (ms),8.0972,8.0496,8.1006
+A14,B3 11-22,ink,ne,settled,Sleep over b2b,8.0167,7.9663,8.0547
+A14,B3 11-22,heat s32,ne,pooled,Caller spins,1.0340,1.0130,1.0469
+A14,B3 11-22,heat s32,ne,pooled,Helper thread spins,0.9916,0.9696,1.0047
+A14,B3 11-22,heat s32,ne,pooled,User-interactive priority,0.0432,0.0427,0.0760
+A14,B3 11-22,heat s32,ne,pooled,Frame-like work,0.0162,0.0110,0.0681
+A14,B3 11-22,heat s32,ne,pooled,Serial queue,0.0097,-0.0193,0.0288
+A14,B3 11-22,heat s32,ne,pooled,Thread CPU over extra wall time,0.7884,0.7849,0.7927
+A14,B3 11-22,heat s32,ne,pooled,Penalty sleep - b2b (ms),0.8918,0.8791,0.9244
+A14,B3 11-22,heat s32,ne,pooled,Sleep over b2b,2.7015,2.5851,2.7084
+A14,B3 11-22,heat s32,ne,settled,Caller spins,0.9090,0.9079,0.9297
+A14,B3 11-22,heat s32,ne,settled,Helper thread spins,0.8717,0.8690,0.8922
+A14,B3 11-22,heat s32,ne,settled,User-interactive priority,0.0384,0.0382,0.0669
+A14,B3 11-22,heat s32,ne,settled,Frame-like work,0.0143,0.0099,0.0599
+A14,B3 11-22,heat s32,ne,settled,Serial queue,0.0087,-0.0172,0.0253
+A14,B3 11-22,heat s32,ne,settled,Thread CPU over extra wall time,0.7557,0.7555,0.7596
+A14,B3 11-22,heat s32,ne,settled,Penalty sleep - b2b (ms),0.9951,0.9899,1.0515
+A14,B3 11-22,heat s32,ne,settled,Sleep over b2b,3.3646,3.2304,3.5399
+A14,B3 11-22,ink,cpu,pooled,Caller spins,1.0005,0.9993,1.0006
+A14,B3 11-22,ink,cpu,pooled,Helper thread spins,0.9950,0.9931,0.9953
+A14,B3 11-22,ink,cpu,pooled,User-interactive priority,0.0559,0.0549,0.0571
+A14,B3 11-22,ink,cpu,pooled,Frame-like work,0.3156,0.3152,0.3177
+A14,B3 11-22,ink,cpu,pooled,Serial queue,0.1124,0.1116,0.1133
+A14,B3 11-22,ink,cpu,pooled,Thread CPU over extra wall time,0.9983,0.9974,0.9986
+A14,B3 11-22,ink,cpu,pooled,Penalty sleep - b2b (ms),11.3515,11.3420,11.3744
+A14,B3 11-22,ink,cpu,pooled,Sleep over b2b,9.7620,9.7512,9.9029
+A14,B3 11-22,ink,cpu,settled,Caller spins,1.0008,0.9993,1.0009
+A14,B3 11-22,ink,cpu,settled,Helper thread spins,0.9952,0.9931,0.9956
+A14,B3 11-22,ink,cpu,settled,User-interactive priority,0.0559,0.0549,0.0571
+A14,B3 11-22,ink,cpu,settled,Frame-like work,0.3156,0.3153,0.3178
+A14,B3 11-22,ink,cpu,settled,Serial queue,0.1124,0.1116,0.1133
+A14,B3 11-22,ink,cpu,settled,Thread CPU over extra wall time,0.9985,0.9974,0.9986
+A14,B3 11-22,ink,cpu,settled,Penalty sleep - b2b (ms),11.3485,11.3383,11.3744
+A14,B3 11-22,ink,cpu,settled,Sleep over b2b,9.7394,9.7238,9.9029
+A17 Pro,B4 11-28,ink,ne,pooled,Caller spins,0.7689,0.7503,0.8142
+A17 Pro,B4 11-28,ink,ne,pooled,Helper thread spins,0.7116,0.6853,0.7468
+A17 Pro,B4 11-28,ink,ne,pooled,User-interactive priority,0.0232,0.0021,0.0276
+A17 Pro,B4 11-28,ink,ne,pooled,Frame-like work,-0.0012,-0.0377,0.0056
+A17 Pro,B4 11-28,ink,ne,pooled,Serial queue,-0.0148,-0.0199,-0.0142
+A17 Pro,B4 11-28,ink,ne,pooled,Thread CPU over extra wall time,0.6886,0.6780,0.7076
+A17 Pro,B4 11-28,ink,ne,pooled,Penalty sleep - b2b (ms),1.3505,1.2452,1.3778
+A17 Pro,B4 11-28,ink,ne,pooled,Sleep over b2b,3.0347,2.6653,3.1836
+A17 Pro,B4 11-28,ink,ne,settled,Caller spins,0.7698,0.7581,0.7712
+A17 Pro,B4 11-28,ink,ne,settled,Helper thread spins,0.7031,0.6954,0.7137
+A17 Pro,B4 11-28,ink,ne,settled,User-interactive priority,0.0232,0.0020,0.0283
+A17 Pro,B4 11-28,ink,ne,settled,Frame-like work,-0.0012,-0.0387,0.0052
+A17 Pro,B4 11-28,ink,ne,settled,Serial queue,-0.0149,-0.0204,-0.0132
+A17 Pro,B4 11-28,ink,ne,settled,Thread CPU over extra wall time,0.6891,0.6858,0.6909
+A17 Pro,B4 11-28,ink,ne,settled,Penalty sleep - b2b (ms),1.3430,1.3373,1.3465
+A17 Pro,B4 11-28,ink,ne,settled,Sleep over b2b,3.0170,3.0165,3.0394
+A17 Pro,B4 11-28,heat s32,ne,pooled,Caller spins,1.1533,1.0261,1.2332
+A17 Pro,B4 11-28,heat s32,ne,pooled,Helper thread spins,1.2166,1.0903,1.2889
+A17 Pro,B4 11-28,heat s32,ne,pooled,User-interactive priority,0.0536,0.0074,0.0631
+A17 Pro,B4 11-28,heat s32,ne,pooled,Frame-like work,0.0168,0.0026,0.0412
+A17 Pro,B4 11-28,heat s32,ne,pooled,Serial queue,0.0182,-0.1013,0.0740
+A17 Pro,B4 11-28,heat s32,ne,pooled,Thread CPU over extra wall time,0.6560,0.6218,0.7282
+A17 Pro,B4 11-28,heat s32,ne,pooled,Penalty sleep - b2b (ms),0.7006,0.6460,0.7440
+A17 Pro,B4 11-28,heat s32,ne,pooled,Sleep over b2b,2.1845,2.0258,2.4488
+A17 Pro,B4 11-28,heat s32,ne,settled,Caller spins,1.0026,0.9509,1.0164
+A17 Pro,B4 11-28,heat s32,ne,settled,Helper thread spins,1.0576,1.0103,1.0623
+A17 Pro,B4 11-28,heat s32,ne,settled,User-interactive priority,0.0497,0.0065,0.0520
+A17 Pro,B4 11-28,heat s32,ne,settled,Frame-like work,0.0156,0.0021,0.0359
+A17 Pro,B4 11-28,heat s32,ne,settled,Serial queue,0.0169,-0.0835,0.0643
+A17 Pro,B4 11-28,heat s32,ne,settled,Thread CPU over extra wall time,0.6262,0.6207,0.6850
+A17 Pro,B4 11-28,heat s32,ne,settled,Penalty sleep - b2b (ms),0.8028,0.7838,0.8059
+A17 Pro,B4 11-28,heat s32,ne,settled,Sleep over b2b,2.6577,2.5933,2.7658
+A17 Pro,B4 11-28,ink,cpu,pooled,Caller spins,0.9966,0.9964,0.9967
+A17 Pro,B4 11-28,ink,cpu,pooled,Helper thread spins,0.9869,0.9864,0.9897
+A17 Pro,B4 11-28,ink,cpu,pooled,User-interactive priority,-0.0542,-0.0552,-0.0503
+A17 Pro,B4 11-28,ink,cpu,pooled,Frame-like work,0.1210,0.1186,0.1238
+A17 Pro,B4 11-28,ink,cpu,pooled,Serial queue,-0.0520,-0.0533,-0.0514
+A17 Pro,B4 11-28,ink,cpu,pooled,Thread CPU over extra wall time,0.9995,0.9985,0.9999
+A17 Pro,B4 11-28,ink,cpu,pooled,Penalty sleep - b2b (ms),6.6371,6.6185,6.6563
+A17 Pro,B4 11-28,ink,cpu,pooled,Sleep over b2b,8.0607,8.0343,8.0767
+A17 Pro,B4 11-28,ink,cpu,settled,Caller spins,0.9969,0.9963,0.9969
+A17 Pro,B4 11-28,ink,cpu,settled,Helper thread spins,0.9868,0.9866,0.9899
+A17 Pro,B4 11-28,ink,cpu,settled,User-interactive priority,-0.0542,-0.0552,-0.0503
+A17 Pro,B4 11-28,ink,cpu,settled,Frame-like work,0.1210,0.1186,0.1238
+A17 Pro,B4 11-28,ink,cpu,settled,Serial queue,-0.0520,-0.0532,-0.0514
+A17 Pro,B4 11-28,ink,cpu,settled,Thread CPU over extra wall time,0.9995,0.9987,1.0000
+A17 Pro,B4 11-28,ink,cpu,settled,Penalty sleep - b2b (ms),6.6351,6.6192,6.6555
+A17 Pro,B4 11-28,ink,cpu,settled,Sleep over b2b,8.0444,8.0398,8.0690

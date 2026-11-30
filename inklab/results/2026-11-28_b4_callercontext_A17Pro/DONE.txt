@@ -1,0 +1,1 @@
+done 2026-11-28 01:02:20 +0000 thermal 0 battery 80 charging 1 lowPower 0

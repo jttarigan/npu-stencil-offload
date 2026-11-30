@@ -1,0 +1,11 @@
+file	phase	frames	seconds	steps delivered	steps/s	steps intended (30 Hz x clamped dt)	lost %	longest gap ms
+perf_1790056567_fx1_ink-npua.csv	play	6313	107.1	3191	29.80	3192	0.0	8097
+perf_1790056567_fx1_ink-npua.csv	finale	483	8.1	242	29.95	242	0.2	34
+perf_1790056567_fx1_ink-npua.csv	all	6796	115.2	3433	29.81	3434	0.0	694
+file	phase	frames	seconds	steps delivered	steps/s	steps intended (30 Hz x clamped dt)	lost %	longest gap ms
+game_auto/perf_1790253181_fx1_ink-npua.csv	play	5549	93.0	2776	29.85	2776	0.0	8334
+game_auto/perf_1790253181_fx1_ink-npua.csv	finale	499	8.3	249	29.94	250	0.2	34
+game_auto/perf_1790253181_fx1_ink-npua.csv	all	6048	101.3	3025	29.85	3026	0.0	50
+game_auto_r2/perf_1790253786_fx1_ink-npua.csv	play	5104	85.6	2553	29.83	2554	0.0	8034
+game_auto_r2/perf_1790253786_fx1_ink-npua.csv	finale	480	8.0	240	30.00	240	0.0	34
+game_auto_r2/perf_1790253786_fx1_ink-npua.csv	all	5584	93.6	2793	29.84	2794	0.0	50

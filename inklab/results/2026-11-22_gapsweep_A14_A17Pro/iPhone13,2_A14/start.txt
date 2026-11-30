@@ -1,0 +1,1 @@
+start 2026-11-21 17:13:18 +0000 thermal 0 battery 100 charging 1 iOS 27.0.1
