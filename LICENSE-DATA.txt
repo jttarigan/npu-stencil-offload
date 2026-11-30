@@ -5,4 +5,4 @@ https://creativecommons.org/licenses/by/4.0/legalcode
 
 Attribution: J. T. Tarigan and R. F. Rahmat (2026), code, models and
 measurements for "Benchmarking Small Stencil Workloads on Mobile Neural
-Processing Units at Frame Rate".
+Processing Units at Frame Rate", https://doi.org/10.5281/zenodo.24667697.

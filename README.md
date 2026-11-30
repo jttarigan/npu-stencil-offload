@@ -12,7 +12,9 @@ session (`results/manifest.csv`, `results/COVERAGE.md`) and a minimal
 standalone reproducer (`reproducer/`). Version 1.0 was the archive of an
 earlier, unpublished manuscript on the same measurements.
 
-Archive DOI: assigned on publication
+Archive DOI: [10.5281/zenodo.24667697](https://doi.org/10.5281/zenodo.24667697)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24667697.svg)](https://doi.org/10.5281/zenodo.24667697)
 
 It holds the benchmark harnesses for macOS, iOS and Android, the scripts that
 build the Core ML and LiteRT graphs, the compiled models, the recorded fluid
